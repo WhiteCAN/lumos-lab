@@ -22,7 +22,7 @@ export const studyCategories = [
   "AI·RAG"
 ] as const;
 
-export const studyPages: readonly StudyPage[] = [
+const registeredPages: readonly StudyPage[] = [
   {
     href: "/datastructures/linked-list",
     title: "연결 리스트 패턴 10가지",
@@ -53,7 +53,7 @@ export const studyPages: readonly StudyPage[] = [
     title: "AI 코딩을 위한 프로젝트 문서 15종",
     category: "프로젝트 구조",
     description: "요구사항, 설계 결정, 검증 근거와 인수인계를 어디에 기록할지 주문 조회 기능으로 알아봅니다.",
-    keywords: ["바이브 코딩", "AGENTS.md", "CLAUDE.md", "체크리스트", "인수인계"],
+    keywords: ["Docs", "프로젝트 문서", "바이브 코딩", "AGENTS.md", "CLAUDE.md", "체크리스트", "인수인계"],
     aliases: [],
   },
   {
@@ -946,16 +946,16 @@ export const studyPages: readonly StudyPage[] = [
     "href": "/genai-project-structure",
     "title": "생성형 AI 프로젝트 구조",
     "category": "프로젝트 구조",
-    "description": "생성형 AI의 프롬프트·검색·후처리·평가 책임을 나눕니다.",
+    "description": "13개 영역의 책임과 모델 교체·문서 갱신에 따른 설정 및 색인 변경을 비교합니다.",
     "keywords": [
+      "GenAI", "Python", "LLMOps", "임베딩", "폴더 구조", "shiva.bytes", "재색인", "모델 교체",
       "generative AI",
       "생성형 AI",
       "프로젝트 구조",
       "평가"
     ],
-    "aliases": [
-      "생성형 AI 프로젝트 구조"
-    ]
+    "aliases": ["생성형 AI 프로젝트 구조", "GenAI 프로젝트 구조 · 설정과 색인 관리", "GenAI 저장소 구조"],
+    "simulated": true
   },
 {
     "href": "/ai-agent-patterns",
@@ -1007,15 +1007,6 @@ export const studyPages: readonly StudyPage[] = [
       "Classic · Graph · Agentic RAG",
       "Classic / Graph / Agentic"
     ]
-  },
-{
-    "href": "/genai-repository",
-    "title": "GenAI 프로젝트 구조 · 설정과 색인 관리",
-    "category": "프로젝트 구조",
-    "description": "모델 교체와 문서 갱신을 예로 설정, 소스, 데이터, 스크립트의 역할을 구분합니다.",
-    "keywords": ["GenAI", "생성형 AI", "Python", "LLMOps", "임베딩", "폴더 구조", "shiva.bytes"],
-    "aliases": ["GenAI 저장소 구조"],
-    "simulated": true
   },
 {
     "href": "/rag/project-structure",
@@ -1438,6 +1429,89 @@ export const studyPages: readonly StudyPage[] = [
   "aliases": []
 }
 ];
+
+
+// 각 소제목 안의 순서가 사이드바의 학습 순서다. 분류와 정식 제목은 페이지 등록 정보를 사용한다.
+const sections: [string, string[]][] = [
+  ["분석과 탐색", ["/time-complexity", "/", "/search"]],
+  ["자료구조", ["/datastructures/stack", "/datastructures/queue", "/datastructures/heap", "/datastructures/graph"]],
+  ["문제 풀이", ["/algorithm-patterns", "/datastructures/linked-list"]],
+  ["객체 설계", ["/oop-concepts", "/solid-principles", "/java/stack-heap", "/java/enums", "/java/records"]],
+  ["언어와 표준 라이브러리", ["/java/io-string", "/java/equality-exception", "/java/collections", "/java/ordered-maps", "/java/concurrency"]],
+  ["면접 정리", ["/java/backend-interview"]],
+  ["패턴 입문", ["/patterns"]],
+  ["생성", ["/patterns/factory", "/patterns/abstract-factory", "/patterns/builder", "/patterns/prototype", "/patterns/singleton"]],
+  ["구조", ["/patterns/adapter", "/patterns/bridge", "/patterns/composite", "/patterns/decorator", "/patterns/facade", "/patterns/flyweight", "/patterns/proxy"]],
+  ["행동", ["/patterns/strategy", "/patterns/template-method", "/patterns/iterator", "/patterns/observer", "/patterns/state", "/patterns/command", "/patterns/chain-of-responsibility", "/patterns/mediator", "/patterns/memento", "/patterns/visitor", "/patterns/interpreter"]],
+  ["프레임워크", ["/spring-bean-di", "/spring-system-design", "/backend/fastapi"]],
+  ["인증과 권한", ["/backend/jwt-oauth", "/backend/spring-security", "/backend/security-auth"]],
+  ["요청 처리", ["/sync-async", "/backend/waiting-room"]],
+  ["데이터베이스", ["/transactional", "/backend/db-index-transaction", "/backend/bulk-insert", "/backend/sharding-replica"]],
+  ["캐시", ["/backend/caching-strategies", "/backend/redis-cache"]],
+  ["Kafka", ["/messaging/kafka", "/messaging/kafka-architecture", "/messaging/kafka-config", "/messaging/kafka-acks"]],
+  ["분산 트랜잭션", ["/messaging/saga-outbox"]],
+  ["조회와 조건", ["/sql/joins", "/sql/where-having", "/sql/null", "/sql/case", "/sql/dates", "/sql/union"]],
+  ["서브쿼리와 집계", ["/sql/subquery-cte", "/sql/exists-in", "/sql/group-by-partition-by", "/sql/ranking", "/sql/window"]],
+  ["변경과 성능", ["/sql/dml", "/sql/pagination", "/sql/explain"]],
+  ["매퍼", ["/sql/ibatis-mybatis", "/sql/mybatis"]],
+  ["통신과 분산", ["/tcp-vs-udp", "/load-balancing", "/grpc"]],
+  ["HTTP와 REST", ["/api-vs-rest", "/rest-api-design", "/http-errors", "/cors"]],
+  ["JavaScript", ["/frontend/javascript-basics", "/frontend/event-loop", "/frontend/javascript-async"]],
+  ["React와 Next.js", ["/frontend-basics", "/frontend/react", "/frontend/react-hooks", "/frontend/nextjs"]],
+  ["웹 애플리케이션", ["/project-structure", "/fastapi-project-structure"]],
+  ["생성형 AI", ["/genai-project-structure", "/rag/project-structure"]],
+  ["프로젝트 문서", ["/ai-project-docs"]],
+  ["시스템 설계", ["/system-design-roadmap", "/architecture", "/dto-entity-vo"]],
+  ["분산 서비스", ["/architecture/microservices", "/microservices-patterns", "/circuit-breaker"]],
+  ["테스트", ["/testing-basics", "/tdd"]],
+  ["빌드와 운영", ["/devops-toolchain", "/ci-cd", "/docker-multi-stage", "/docker-image-optimization", "/kubernetes-deployment", "/observability"]],
+  ["AI와 언어 모델", ["/genai-roadmap", "/ai-concepts", "/llm-handbook", "/llm-app-structure"]],
+  ["검색 설계", ["/rag/concepts", "/rag/architecture-comparison", "/rag/vector-techniques"]],
+  ["RAG 실습", ["/rag/documents", "/rag/vector-search", "/rag/ask"]],
+  ["에이전트", ["/agent-rag-mcp", "/ai-agent-patterns", "/ai-agent-lab"]],
+];
+
+const menuLabels: Record<string, string> = {
+  "/backend/security-auth": "JWT 로그인·권한 실습",
+  "/backend/spring-security": "Spring Security 필터 체인",
+  "/backend/jwt-oauth": "JWT·OAuth·OIDC 비교",
+  "/rag/vector-search": "문서 검색 · 키워드 모의 실습",
+  "/rag/documents": "문서 등록과 분할",
+  "/rag/ask": "근거 기반 질문·답변",
+  "/messaging/kafka": "메시지 발행·소비 실습",
+  "/messaging/kafka-architecture": "브로커·파티션·복제",
+  "/messaging/kafka-config": "Kafka 설정과 성능",
+  "/messaging/kafka-acks": "ACK와 메시지 손실",
+  "/architecture/microservices": "서비스 분리와 데이터 소유권",
+  "/microservices-patterns": "마이크로서비스 패턴 12가지",
+  "/llm-app-structure": "LLM 요청 처리 흐름",
+  "/ai-agent-lab": "에이전트 검증·수정 실습",
+  "/rag/project-structure": "RAG 색인·검색 파이프라인",
+  "/ai-project-docs": "AI 코딩 문서 15종",
+  "/genai-roadmap": "생성형 AI 학습 순서 10단계",
+  "/llm-handbook": "LLM 원리·학습·평가",
+  "/project-structure": "프론트엔드·백엔드 분리",
+  "/fastapi-project-structure": "FastAPI 계층별 구성",
+  "/frontend-basics": "React와 Next.js의 역할",
+  "/backend/caching-strategies": "캐시 읽기·쓰기 전략",
+  "/backend/redis-cache": "Redis 세션·분산 락",
+  "/docker-multi-stage": "Docker 빌드·실행 단계 분리",
+  "/api-vs-rest": "API와 REST의 차이",
+  "/rest-api-design": "REST 리소스·URL 설계",
+  "/algorithm-patterns": "코딩 인터뷰 풀이 전략",
+  "/time-complexity": "시간 복잡도 판별",
+};
+
+const pagesByHref = new Map(registeredPages.map(page => [page.href, page]));
+
+export const studyPages = sections.flatMap(([section, hrefs]) =>
+  hrefs.map((href) => {
+    const page = pagesByHref.get(href);
+    if (!page) throw new Error(`등록되지 않은 메뉴: ${href}`);
+    const menuTitle = menuLabels[href] ?? page.title;
+    return { ...page, section, menuTitle, keywords: [...page.keywords, menuTitle, section] };
+  })
+);
 
 export function getStudyPage(href: string): StudyPage {
   const page = studyPages.find((page) => page.href === href);

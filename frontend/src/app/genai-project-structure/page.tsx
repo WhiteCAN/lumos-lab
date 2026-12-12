@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FolderTreeIcon } from "lucide-react";
-import { FlowSection, ReferencePage } from "@/components/reference-page";
+import { ComparisonTable, FlowSection, ReferencePage } from "@/components/reference-page";
 
 import { getStudyMetadata } from "@/lib/study-pages";
 
@@ -76,6 +76,19 @@ export default function GenaiProjectStructurePage() {
         <h2 className="text-lg font-semibold">헷갈리는 경계 · 작업 순서와 모델 호출은 다릅니다</h2>
         <p className="mt-3 text-sm leading-6">rag/ingestion.py는 문서 읽기 → processing의 정제·분할 → 임베딩 → vector_store.py의 저장을 연결합니다. retriever.py는 질문에 맞는 근거를 찾고, answer.py는 검색 결과와 prompts/templates.py를 조합한 뒤 inference를 호출합니다. processing은 검색이나 답변 생성을 직접 맡지 않습니다.</p>
         <p className="mt-3 text-sm leading-6 text-muted-foreground">이미지의 prompts/chains.py는 템플릿을 연결하는 예시입니다. 검색·재시도까지 포함한 전체 작업 흐름이라면 rag 또는 별도 조율 모듈에 두는 편이 책임이 명확합니다. 폴더 이름은 표준이 아니며, 아래 설명은 이미지의 역할 구분을 구체화한 설계 예시입니다.</p>
+      </section>
+      <h2 id="index-management" className="scroll-mt-20 text-xl font-semibold">모델과 문서가 바뀌면 색인도 다시 만들어야 할까?</h2>
+      <p className="text-sm leading-6">모델 공급자를 선택하는 구현은 core의 레지스트리나 팩토리에 둡니다. 검색 결과를 포함해 프롬프트를 조립한 뒤에는 응답 파서가 출력 형식을 검사합니다. 아래 표는 사내 휴가 규정 검색 앱을 바꿀 때의 예시입니다.</p>
+      <ComparisonTable columns={["먼저 확인할 곳", "다시 만들거나 검증할 것"]} rows={[
+        {topic:"휴가 규정 개정",values:["processing → rag/ingestion.py", "바뀐 문서 조각을 다시 색인하고 이전 규정이 검색·캐시에 남지 않는지 확인합니다."]},
+        {topic:"답변 모델 교체",values:["config → core → inference", "같은 질문으로 형식과 근거를 비교합니다. 검색용 임베딩이 그대로면 보통 문서 벡터를 다시 만들 필요가 없습니다."]},
+        {topic:"임베딩 모델 교체",values:["rag/embedder.py → scripts/build_embeddings.py", "질문과 문서가 같은 벡터 공간을 쓰도록 새 색인을 만들고 검색 품질을 비교한 뒤 전환합니다."]},
+      ]} />
+      <section className="rounded-lg border bg-card p-5 text-sm leading-7">
+        <h2 className="text-lg font-semibold">실습에서 검색과 답변을 구분하는 법</h2>
+        <p className="mt-2">위 패널에서 같은 질문으로 topK를 1과 3으로 바꿔 보세요. retrieval.hits는 검색된 문서 조각, citations는 답변에 붙인 출처, answer는 조립된 문장입니다. topK는 상한이라 일치하는 조각이 적으면 개수가 그대로입니다.</p>
+        <p className="mt-2">topK를 9로 보내면 입력 검증에서 HTTP 400을 반환합니다. 유효한 질문에 검색 결과가 없는 경우와 비교하세요. 화면의 Python 구조는 설계 예시이며 실습은 Java의 키워드 검색과 답변 조립만 실행합니다.</p>
+        <p className="mt-3 text-muted-foreground"><a className="underline" href="https://www.instagram.com/reels/DgxU_NqT2Eo/">shiva.bytes 릴스의 도표와 캡션</a>을 바탕으로 구성했습니다. 규정 검색과 모델 전환 사례는 학습용으로 덧붙였습니다.</p>
       </section>
       <FlowSection title="문서 등록 경로 · 질문 전에 준비" steps={[{ label: "문서 수집", icon: "document" }, { label: "정제·청크 분할", icon: "code" }, { label: "임베딩 생성", icon: "model" }, { label: "메타데이터와 검색 인덱스 저장", icon: "database" }]} colorClass="border-emerald-200 bg-emerald-50/40 dark:border-emerald-900/60 dark:bg-emerald-950/20" />
       <FlowSection title="질문 처리 경로 · 사용자 요청마다 실행" steps={[{ label: "API 입력·권한 확인", icon: "verify" }, { label: "관련 근거 검색", icon: "search" }, { label: "프롬프트 조립", icon: "document" }, { label: "LLM 호출", icon: "model" }, { label: "출력 검증·근거와 응답", icon: "done" }]} colorClass="border-violet-200 bg-violet-50/40 dark:border-violet-900/60 dark:bg-violet-950/20" />

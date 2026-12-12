@@ -54,7 +54,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
 
 사이드바 상단 **페이지 검색** 또는 **Ctrl/Cmd+K**로 제목·이전 제목·설명·키워드를 검색합니다. 방향키로 선택하고 Enter로 이동하며 Esc로 닫습니다. 본문 전체·초성·오타 보정 검색은 제공하지 않습니다. `/search`는 검색 알고리즘 학습 페이지입니다.
 
-학습 페이지의 메뉴·검색·화면 제목·breadcrumb·브라우저 탭 제목은 공통 페이지 목록을 기준으로 표시합니다. RAG 문서·벡터 검색·질문 실습에는 **모의 실습** 상태를 표시합니다. `/dashboard`는 템플릿 화면으로 학습 메뉴와 검색에서 제외합니다.
+사이드바에서는 소제목과 짧은 메뉴명을 사용하며 둘 다 검색할 수 있습니다. 학습 페이지의 검색·화면 제목·breadcrumb·브라우저 탭 제목은 공통 페이지 목록을 기준으로 표시합니다. RAG 문서·벡터 검색·질문 실습에는 **모의 실습** 상태를 표시합니다. `/dashboard`는 템플릿 화면으로 학습 메뉴와 검색에서 제외합니다.
 
 ## 화면 목록
 
@@ -138,8 +138,7 @@ SQL 신규 14개 화면의 경로·입력·실행 범위는 [SQL 학습 가이�
 
 - `/project-structure`: 프론트엔드·백엔드 프로젝트 구조
 - `/fastapi-project-structure`: FastAPI 프로젝트 구조
-- `/genai-project-structure`: 생성형 AI 프로젝트 구조
-- `/genai-repository`: GenAI 프로젝트 구조 · 설정과 색인 관리
+- `/genai-project-structure`: 생성형 AI 프로젝트 구조와 모델·색인 관리 (이전 `/genai-repository` 주소 및 진도 통합)
 - `/rag/project-structure`: RAG 프로젝트 구조
 
 ### 설계·테스트·배포

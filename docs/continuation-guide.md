@@ -114,7 +114,7 @@ Get-NetTCPConnection -LocalPort 3000,8080,9090 -ErrorAction SilentlyContinue |
 - `/time-complexity`에서 [시간 복잡도 판별 패턴 11가지](https://www.instagram.com/reels/Df-WyztR8nf/) 내용을 정리하고 입력 크기와 반복 횟수 비교 실습을 제공합니다.
 - `/ai-project-docs`에서 [AI 코딩을 위한 프로젝트 문서 15종](https://www.instagram.com/p/DgCrY2KNPag/) 내용을 정리하고 필수 문서와 보유 문서 대조 실습을 제공합니다.
 - `/genai-roadmap`은 [datasciencebrain 릴스](https://www.instagram.com/reels/Dgod8qqP0VQ/)의 10단계 150개 개념과 관련 학습 페이지를 연결합니다. 대표 실습은 Java softmax 계산입니다.
-- `/genai-repository`는 [shiva.bytes 릴스](https://www.instagram.com/reels/DgxU_NqT2Eo/) 영상 도표와 캡션의 폴더별 책임 및 모델·색인 갱신 예시입니다. 기존 Java 모의 검색 API를 재사용합니다. 폴더 구성 중심의 기존 4개 페이지는 URL을 유지하고 프로젝트 구조로 분류했습니다.
+- [shiva.bytes의 모델 교체와 색인 갱신 예시](https://www.instagram.com/reels/DgxU_NqT2Eo/)는 `/genai-project-structure#index-management`에 통합했습니다. 기존 주소는 Next.js에서 리디렉션하며 이전 완료 기록은 `parseProgress`에서 합칩니다. 새 메뉴는 `registeredPages`에 등록한 뒤 `sections`의 해당 소제목에 한 번 배치합니다.
 - `/project-structure`: 프론트엔드·백엔드 프로젝트 구조 — 일반 프로젝트 폴더 구조 레퍼런스
 - `/ai-concepts`: AI 핵심 개념 2026 — AI 핵심 개념 레퍼런스
 - `/api-vs-rest`: API·REST API 비교 — API / REST / GraphQL / gRPC / FastAPI 비교, 요청 예시, 쇼핑몰 선택 기준과 면접 함정 레퍼런스

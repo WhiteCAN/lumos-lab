@@ -29,7 +29,7 @@ const categoryIcons = [ChartNoAxesColumnIncreasingIcon, Code2Icon, GalleryVertic
 const navMain = studyCategories.map((title, index) => {
   const Icon = categoryIcons[index]
   return { title, icon: <Icon />, items: studyPages.filter((page) => page.category === title)
-    .map((page) => ({ title: page.title, url: page.href })) }
+    .map((page) => ({ title: page.menuTitle, fullTitle: page.title, section: page.section, url: page.href })) }
 })
 
 const data = {

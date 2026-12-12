@@ -164,11 +164,13 @@ SQL 메뉴: `/sql/group-by-partition-by` — GROUP BY와 PARTITION BY의 행 수
 | 데이터·메시징 | 트랜잭션: 커밋·롤백 (`/transactional`) · DB 인덱스·트랜잭션 격리 수준 (`/backend/db-index-transaction`) · 대량 데이터 삽입 (`/backend/bulk-insert`) · Redis 캐시·세션·분산 락 (`/backend/redis-cache`) · 캐시 전략: Cache-Aside·Write-Through (`/backend/caching-strategies`) · DB 샤딩·레플리카 (`/backend/sharding-replica`) · Kafka 메시징 기초 (`/messaging/kafka`) · Kafka 주요 설정 (`/messaging/kafka-config`) · 분산 트랜잭션: Saga·Outbox (`/messaging/saga-outbox`) |
 | 네트워크·API | TCP·UDP 비교 (`/tcp-vs-udp`) · API·REST API 비교 (`/api-vs-rest`) · REST API 설계 (`/rest-api-design`) · HTTP 상태 코드·예외 처리 (`/http-errors`) · gRPC 통신 흐름 (`/grpc`) |
 | 프론트엔드 | React·Next.js 입문 개요 (`/frontend-basics`) · JavaScript 비동기: Promise·async/await (`/frontend/javascript-async`) · React 기초 (`/frontend/react`) · Next.js 기초 (`/frontend/nextjs`) |
-| 프로젝트 구조 | AI 코딩을 위한 프로젝트 문서 15종 (`/ai-project-docs`) · 프론트엔드·백엔드 프로젝트 구조 (`/project-structure`) · FastAPI 프로젝트 구조 (`/fastapi-project-structure`) · 생성형 AI 프로젝트 구조 (`/genai-project-structure`) · GenAI 프로젝트 구조 · 설정과 색인 관리 (`/genai-repository`) · RAG 프로젝트 구조 (`/rag/project-structure`) |
+| 프로젝트 구조 | AI 코딩을 위한 프로젝트 문서 15종 (`/ai-project-docs`) · 프론트엔드·백엔드 프로젝트 구조 (`/project-structure`) · FastAPI 프로젝트 구조 (`/fastapi-project-structure`) · 생성형 AI 프로젝트 구조 (`/genai-project-structure`) · RAG 프로젝트 구조 (`/rag/project-structure`) |
 | 설계·테스트·배포 | 헥사고날·클린 아키텍처·DDD (`/architecture`) · DTO·Entity·VO 비교 (`/dto-entity-vo`) · 서킷 브레이커와 장애 전파 방지 (`/circuit-breaker`) · 테스트 기초: 단위·통합 테스트 (`/testing-basics`) · 테스트 주도 개발: TDD (`/tdd`) · CI/CD: 빌드·검증·배포 (`/ci-cd`) |
 | AI·RAG | 벡터 검색 기법 9가지 (`/rag/vector-techniques`) · GenAI 학습 순서 10단계 (`/genai-roadmap`) · AI 핵심 개념 2026 (`/ai-concepts`) · LLM 애플리케이션 구조 (`/llm-app-structure`) · AI 에이전트 설계 패턴 (`/ai-agent-patterns`) · RAG·CAG·MAG·GAG 비교 (`/rag/concepts`) · RAG 구조 비교: Classic·Graph·Agentic (`/rag/architecture-comparison`) · RAG 문서 등록 (`/rag/documents`) · RAG 벡터 검색 (`/rag/vector-search`) · RAG 질문·답변 (`/rag/ask`) |
 
 각 화면에는 개념 설명, 비교표, 요청 예시 또는 API 실행 UI가 포함되어 있습니다.
+
+각 학습 메뉴는 소제목별로 묶고 기초에서 응용과 실습 순으로 배치했습니다. 이전 `/genai-repository` 주소와 완료 기록은 `/genai-project-structure`로 통합됩니다.
 
 사이드바 상단 **페이지 검색** 또는 **Ctrl/Cmd+K**로 제목·이전 제목·설명·키워드를 검색합니다. 방향키로 선택하고 Enter로 이동하며 Esc로 닫습니다. 본문 전체·초성·오타 보정 검색은 제공하지 않습니다. `/search`는 검색 알고리즘 학습 페이지입니다.
 
@@ -181,7 +183,7 @@ SQL 메뉴: `/sql/group-by-partition-by` — GROUP BY와 PARTITION BY의 행 수
 
 `/rag/concepts`에서는 RAG 계열 개념과 Naive·Advanced·Modular·Graph·Corrective·Self·Adaptive·Agentic RAG의 흐름, 적용 상황과 평가 기준을 정리합니다.
 
-`/genai-project-structure`에서는 생성형 AI 프로젝트의 13개 영역, 대표 파일과 책임 경계, 질문 처리·오류 예시, Recall·MRR와 답변 근거 충실도를 설명합니다. 첨부 도표를 바탕으로 한 학습용 구조이며 현재 저장소의 폴더 구성을 변경하지 않습니다.
+`/genai-project-structure`에서는 생성형 AI 프로젝트의 13개 영역, 모델 교체와 문서 재색인, 대표 파일과 책임 경계, 질문 처리·오류 예시, Recall·MRR와 답변 근거 충실도를 설명합니다. 첨부 도표를 바탕으로 한 학습용 구조이며 현재 저장소의 폴더 구성을 변경하지 않습니다.
 
 ## 환경 설정
 

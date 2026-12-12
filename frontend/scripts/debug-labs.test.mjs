@@ -46,7 +46,7 @@ test('패턴 학습 4개 페이지에 대표 실습과 서버 경로가 연결�
 });
 
 test('GenAI 폴더 구조와 학습 지도에 각 주제의 실행 API가 연결된다', () => {
-  const repository = debugLabs['/genai-repository'];
+  const repository = debugLabs['/genai-project-structure'];
   const roadmap = debugLabs['/genai-roadmap'];
   assert.equal(repository.endpoint, '/api/rag/ask');
   assert.ok(repository.initial.question.trim() && repository.initial.topK >= 1 && repository.initial.topK <= 8);

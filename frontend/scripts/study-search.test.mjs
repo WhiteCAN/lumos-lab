@@ -4,6 +4,9 @@ import { studyPages } from "../src/lib/study-pages.ts";
 import { searchStudyPages } from "../src/lib/study-search.ts";
 
 for (const [query, href] of [
+  ["GenAI 프로젝트 구조 · 설정과 색인 관리", "/genai-project-structure"],
+  ["Docs", "/ai-project-docs"],
+  ["JWT 로그인·권한 실습", "/backend/security-auth"],
   ["의존성 주입", "/spring-bean-di"],
   ["분산락", "/backend/redis-cache"],
   ["분산 락", "/backend/redis-cache"],

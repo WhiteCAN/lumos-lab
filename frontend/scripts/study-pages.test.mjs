@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { parseProgress } from "../src/lib/study-progress.ts";
 import { readdir } from "node:fs/promises";
 import { test } from "node:test";
 import { studyCategories, studyPages, getStudyPage } from "../src/lib/study-pages.ts";
@@ -25,5 +26,16 @@ test("개요와 상세 페이지는 정확한 URL로 조회하며 미등록 URL�
 test("모의 RAG 실습은 검색 결과에서도 상태를 식별할 수 있다", () => {
   for (const href of ["/rag/documents", "/rag/vector-search", "/rag/ask"]) {
     assert.equal(getStudyPage(href).simulated, true);
+  }
+});
+
+test("소제목별 메뉴명이 겹치지 않고 통합한 페이지의 진도는 한 번만 집계한다", () => {
+  for (const category of studyCategories) {
+    const pages = studyPages.filter(page => page.category === category);
+    assert.ok(pages.length && pages.every(page => page.section && page.menuTitle));
+    assert.equal(new Set(pages.map(page => page.menuTitle)).size, pages.length);
+  }
+  for (const urls of [["/genai-repository"], ["/genai-repository", "/genai-project-structure"]]) {
+    assert.deepEqual(parseProgress(JSON.stringify(urls)), ["/genai-project-structure"]);
   }
 });

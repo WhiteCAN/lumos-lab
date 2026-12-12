@@ -50,7 +50,7 @@ npm run dev
 | 정적 페이지 참고 예시 | `src/app/backend/sharding-replica/page.tsx`: 한국어 설명, 비교표, 데이터 배치 그림, 관련 페이지 링크, metadata |
 | API 실행형 참고 예시 | `src/app/backend/bulk-insert/page.tsx`: 요청과 결과 표시. 실행형 페이지를 만들 때만 확인 |
 | Java 컬렉션 단계 재생 | `src/app/java/collections/collection-debugger.tsx`와 `traces.json`. 원본은 `public/examples/CollectionsDebugLab.java`; `scripts/generate-collections-trace.mjs`로 기록 생성, `scripts/collections-trace.test.mjs`로 실제 Java 결과 검증 |
-| 페이지 등록·메뉴 순서 | `src/lib/study-pages.ts`의 `studyCategories`, `studyPages`. URL·분류·제목·설명·키워드·별칭을 등록하면 메뉴·검색에 반영 |
+| 페이지 등록·메뉴 순서 | `src/lib/study-pages.ts`의 `studyCategories`, `registeredPages`, `sections`. 페이지 정보를 등록하고 해당 소제목에 경로를 한 번 넣습니다. 짧은 사이드바 이름은 `menuLabels`에서 선택적으로 지정합니다. `studyPages`는 이를 조합한 검색·진도 기준입니다. |
 | 페이지 검색 | `src/lib/study-search.ts`, `src/components/page-search.tsx`. `app-sidebar.tsx`에서 검색 버튼과 단축키 연결 |
 | 브라우저 탭 제목 | `getStudyMetadata(href)`. 서버 페이지의 metadata 또는 클라이언트 페이지 경로의 서버 `layout.tsx`에서 제공 |
 | 메뉴 활성화·펼침 | `src/components/nav-main.tsx`: 현재 URL로 활성 항목과 그룹 판단. 단순 메뉴 추가 시 수정 불필요 |
