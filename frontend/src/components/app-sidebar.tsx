@@ -4,7 +4,6 @@ import * as React from "react"
 
 import { LumosAdminMark, LumosLabMark, LumosPhotoMark } from "@/components/brand/lumos-mark"
 import { NavMain } from "@/components/nav-main"
-import { NavProjects } from "@/components/nav-projects"
 import { NavUser } from "@/components/nav-user"
 import { TeamSwitcher } from "@/components/team-switcher"
 import { TEAM_LINKS } from "@/lib/team-navigation"
@@ -21,7 +20,7 @@ import {
 import {
   BrainCircuitIcon, BracketsIcon, ChartNoAxesColumnIncreasingIcon,
   Code2Icon, DatabaseIcon, FoldersIcon, FolderTreeIcon, GalleryVerticalEndIcon,
-  KeyRoundIcon, NetworkIcon, RouteIcon, ScrollTextIcon, SearchIcon,
+  KeyRoundIcon, NetworkIcon, SearchIcon,
 } from "lucide-react"
 import { studyCategories, studyPages } from "@/lib/study-pages"
 
@@ -32,9 +31,6 @@ const navMain = studyCategories.map((title, index) => {
   return { title, icon: <Icon />, items: studyPages.filter((page) => page.category === title)
     .map((page) => ({ title: page.title, url: page.href })) }
 })
-
-const apiBaseUrl =
-  process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080"
 
 const data = {
   user: {
@@ -54,48 +50,6 @@ const data = {
     {
       ...TEAM_LINKS.lumosAdmin,
       logo: <LumosAdminMark className="size-full!" />,
-    },
-  ],
-  projects: [
-    {
-      name: "프론트엔드",
-      url: "/",
-      icon: (
-        <RouteIcon
-        />
-      ),
-    },
-    {
-      name: "스웨거 UI",
-      url: `${apiBaseUrl}/swagger-ui.html`,
-      icon: (
-        <ScrollTextIcon
-        />
-      ),
-    },
-    {
-      name: "백엔드 상태",
-      url: `${apiBaseUrl}/api/health`,
-      icon: (
-        <NetworkIcon
-        />
-      ),
-    },
-    {
-      name: "OpenAPI JSON",
-      url: `${apiBaseUrl}/v3/api-docs`,
-      icon: (
-        <DatabaseIcon
-        />
-      ),
-    },
-    {
-      name: "DB 연결 정보",
-      url: `${apiBaseUrl}/api/database/info`,
-      icon: (
-        <DatabaseIcon
-        />
-      ),
     },
   ],
 }
@@ -119,7 +73,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={navMain} />
-        <NavProjects projects={data.projects} />
       </SidebarContent>
       <SidebarFooter>
         <NavUser user={data.user} />

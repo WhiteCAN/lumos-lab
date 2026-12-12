@@ -55,17 +55,7 @@ $env:SUPABASE_DB_PASSWORD="Supabase DB 비밀번호"
 
 ### 연결 확인
 
-```http
-GET http://localhost:8080/api/database/info
-```
-
-성공 기준:
-
-```json
-{
-  "databaseProductName": "PostgreSQL"
-}
-```
+로컬 디버거에서 활성 프로필과 JDBC 연결의 데이터베이스 제품명이 PostgreSQL인지 확인합니다. 접속 주소와 계정 정보는 공유하지 않습니다.
 
 ### 주의할 점
 
@@ -287,7 +277,7 @@ GET /api/jpa/posts
 ## 구현 전 체크리스트
 
 - Supabase 연결 정보가 준비되어 있는가?
-- `/api/database/info`에서 PostgreSQL로 표시되는가?
+- 로컬 디버거에서 PostgreSQL로 표시되는가?
 - `@Transactional` 실험실이 Supabase에서 정상 동작하는가?
 - CRUD는 한 엔티티부터 시작하는가?
 - Entity를 API 응답으로 직접 내보내지 않을 계획인가?

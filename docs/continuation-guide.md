@@ -30,9 +30,7 @@ Spring Boot API와 Next.js 화면을 함께 실행하면서 Java 자료구조, �
 
 - Frontend: [http://localhost:3000](http://localhost:3000)
 - Backend health: [http://localhost:8080/api/health](http://localhost:8080/api/health)
-- Swagger UI: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
-- OpenAPI JSON: [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
-- DB 연결 확인: [http://localhost:8080/api/database/info](http://localhost:8080/api/database/info)
+- Swagger UI와 OpenAPI JSON은 기본 비활성화합니다. 로컬 실행 옵션은 루트 README를 참고합니다.
 - H2 Console: [http://localhost:8080/h2-console](http://localhost:8080/h2-console)
 - gRPC 브리지 API: [http://localhost:8080/api/concepts/grpc/explain](http://localhost:8080/api/concepts/grpc/explain)
 - RAG 문서 API: [http://localhost:8080/api/rag/documents](http://localhost:8080/api/rag/documents)

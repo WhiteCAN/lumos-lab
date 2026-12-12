@@ -117,11 +117,12 @@ npm run dev
 | --- | --- |
 | 웹사이트 | [http://localhost:3000](http://localhost:3000) |
 | Backend health | [http://localhost:8080/api/health](http://localhost:8080/api/health) |
-| DB 연결 정보 | [http://localhost:8080/api/database/info](http://localhost:8080/api/database/info) |
-| Swagger UI | [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) |
-| OpenAPI JSON | [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs) |
+| Swagger UI (직접 활성화 시) | [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html) |
+| OpenAPI JSON (직접 활성화 시) | [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs) |
 | H2 Console | [http://localhost:8080/h2-console](http://localhost:8080/h2-console) |
 | gRPC REST bridge | [http://localhost:8080/api/concepts/grpc/explain](http://localhost:8080/api/concepts/grpc/explain) |
+
+로컬에서 API 문서가 필요하면 백엔드 실행 시 `--springdoc.api-docs.enabled=true --springdoc.swagger-ui.enabled=true`를 함께 지정합니다.
 
 H2 Console 접속 정보:
 

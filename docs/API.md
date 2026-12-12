@@ -65,7 +65,6 @@ REST API는 Spring MVC Controller와 요청·응답 record가 계약 원본입�
 | 메서드·경로 | 역할 | 계약 원본 |
 | --- | --- | --- |
 | `GET /api/health` | 서비스 상태 응답 | [HealthController](../backend/src/main/java/com/lumos/lab/health/HealthController.java) |
-| `GET /api/database/info` | DB 정보 확인 | [DatabaseInfoController](../backend/src/main/java/com/lumos/lab/database/DatabaseInfoController.java) |
 | `GET /api/algorithms/search/types` | 검색 알고리즘 종류 | [SearchController](../backend/src/main/java/com/lumos/lab/algorithm/search/SearchController.java) |
 | `POST /api/algorithms/search` | 입력 배열 검색 | 같은 Controller 및 SearchRequest·SearchResponse |
 | `GET/POST/DELETE /api/rag/documents` | 모의 문서 목록·등록·전체 삭제 | [RagController](../backend/src/main/java/com/lumos/lab/concept/rag/RagController.java) |

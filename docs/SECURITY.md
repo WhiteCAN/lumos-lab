@@ -18,6 +18,8 @@ Lumos Lab은 공개 학습용 사이트입니다. `backend/build.gradle`에는 S
 
 ## 입력·오류·공개 범위
 
+사이드바에 서버 진단 링크를 제공하지 않습니다. DB 접속 정보 조회 API는 제거했고 Swagger UI와 OpenAPI 문서는 기본적으로 비활성화합니다. 서비스 상태 확인용 `GET /api/health`는 유지합니다.
+
 Bean Validation과 Service의 입력 제한을 확인하고 서버에서 검증합니다. 클라이언트 검증만으로 서버 입력이 안전하다고 간주하지 않습니다. 비용이 큰 실습은 기존 개수·범위 제한을 보존하고 새 입력의 실패 경로도 검증합니다.
 
 현재 공통 예외 처리는 검증 오류와 `IllegalArgumentException`을 400으로 변환합니다. 모든 오류가 같은 형식으로 처리된다고 가정하지 않습니다. `IllegalArgumentException` 메시지가 응답에 들어가므로 내부 경로나 비밀값을 메시지에 넣지 않습니다. 계약은 [API](API.md)를 참고합니다.

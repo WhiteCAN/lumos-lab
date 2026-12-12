@@ -210,7 +210,7 @@ npm run build
 
 실행형 화면은 Client Component에서 백엔드 API를 호출합니다. 정적 학습 페이지는 Server Component로 작성하고, 페이지 검색은 백엔드 호출 없이 브라우저에서 처리합니다.
 
-백엔드 DB 연결 상태는 [http://localhost:8080/api/database/info](http://localhost:8080/api/database/info)에서 확인합니다. Supabase 프로필로 실행하면 PostgreSQL 연결 정보가 표시됩니다.
+공개 사이드바에는 서버 진단 링크를 두지 않습니다. 로컬 API 문서 활성화 방법은 루트 README를 참고합니다.
 
 다음 작업을 이어갈 때는 [작업 이어가기 가이드](../docs/continuation-guide.md)를 먼저 확인합니다.
 
