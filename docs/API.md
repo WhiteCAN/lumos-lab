@@ -1,5 +1,11 @@
 # API 계약과 통신 기준
 
+SQL 14개 주제 API는 `POST /api/labs/sql/{topic}`입니다. 입력 제한·옵션 기본값·쿼리 결과·오류 계약은 [SQL 학습 가이드](sql-learning.md)에 명시합니다.
+
+## SQL 집계·윈도 함수 비교
+
+`POST /api/labs/sql-group-window`: `employees`는 필수 1~20개이며 각 원소는 null이 아닌 `{name, department, salary}`입니다. name·department는 공백만으로 구성할 수 없는 1~20자, salary는 JSON 정수 0~1000000입니다. 누락·null·범위 위반·소수·숫자 문자열은 400입니다. 성공은 `ApiResponse.data`에 `groupBy`(department, totalSalary, employeeCount), `partitionBy`(id, name, department, salary, totalSalary, employeeCount, runningSalary, salaryRank), `scope`를 반환합니다. id는 입력 순서 1부터, 누적 합계는 부서별 id 순서, 순위는 부서별 급여 내림차순 RANK입니다. 그룹은 부서순, 상세는 id순입니다. 구현과 브레이크포인트: `learning/SqlComparisonLabController.java`의 run·groupBy·partitionBy.
+
 ## 2026-10-04 학습 API
 
 모두 POST JSON, 성공은 HTTP 200과 ApiResponse.data입니다. 필수 값 누락·null·범위·허용 값 위반은 400입니다. 새 API의 숫자는 JSON 정수만 허용하며 소수·숫자 문자열을 자동 변환하지 않습니다. boolean 플래그도 예시대로 명시합니다. Bean Validation·업무 규칙 오류는 공통 ApiResponse, JSON 역직렬화 오류는 프레임워크의 400 응답일 수 있습니다. 실험 중 거절·권한 금지·도구 실패는 정상 계산 결과의 status이며 HTTP 오류와 구분합니다.

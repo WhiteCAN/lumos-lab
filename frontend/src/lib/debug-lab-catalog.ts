@@ -1,10 +1,20 @@
+import sqlTopics from "./sql-topics.json" with { type: "json" };
+
 export type Lab = {
   title: string; endpoint: string; initial: unknown; breakpoint: string; note: string;
   browser?: "promise" | "event-loop" | "cors";
-  interactive?: "waiting-room";
+  interactive?: "waiting-room" | "sql";
 };
 
 export const debugLabs: Record<string, Lab> = {
+...Object.fromEntries(sqlTopics.map(topic => [`/sql/${topic.slug}`, {
+  title: `${topic.title} · 실제 SQL 실습`, endpoint: `/api/labs/sql/${topic.slug}`,
+  initial: topic.initial, interactive: "sql" as const,
+  breakpoint: `learning/sql/SqlTopicController.run → SqlTopicService.run·query${topic.slug === "mybatis" ? "·mapped → SqlEmployeeMapper.search" : topic.slug === "dml" ? "·mutations·mutation·rejected" : "·seed"}`,
+  note: `${topic.expected} ${topic.slug === "dml" ? "별도 edits 표의 고정 사원을 변경하며 rows는 변경하지 않습니다." : "입력 사원 표에서 주제별 고정 쿼리를 실행합니다."} 조건 설명과 변경 과제는 아래 학습 내용을 참고하세요.`,
+}])),
+"/sql/ibatis-mybatis": {title:"JDBC 값 바인딩·결과 매핑 확인",endpoint:"/api/labs/sql-group-window",initial:{employees:[{name:"O'Brien",department:"개발",salary:300},{name:"지수",department:"개발",salary:400}]},breakpoint:"learning/SqlComparisonLabController.java → run()의 setString·executeBatch, groupBy()·partitionBy()",note:"기존 SQL API를 재사용해 바인딩과 결과 매핑의 기반을 확인합니다. 실제 실행은 JDBC + H2이며 iBATIS·MyBatis XML을 실행하지 않습니다. 사원 1~20명, 이름·부서 각 1~20자(공백만 불가), 급여는 JSON 정수 0~1000000. 요청별 DB는 종료 시 폐기됩니다. 작은따옴표가 든 이름도 데이터로 처리되며 임의 SQL은 받지 않습니다."},
+"/sql/group-by-partition-by": {title:"같은 입력으로 GROUP BY·PARTITION BY 실행",endpoint:"/api/labs/sql-group-window",initial:{employees:[{name:"민수",department:"개발",salary:300},{name:"지수",department:"개발",salary:400},{name:"수진",department:"영업",salary:200},{name:"영호",department:"영업",salary:200},{name:"하나",department:"영업",salary:100}]},breakpoint:"learning/SqlComparisonLabController.java → run()·groupBy()·partitionBy()",note:"요청마다 별도의 H2 메모리 DB에서 고정 SQL을 실제 실행합니다. 사원 1~20명, 이름·부서 각 1~20자(공백만 불가), 급여는 JSON 정수 0~1000000. id는 입력 순서대로 1부터 부여합니다. 빈 배열·누락·null·범위 위반은 400입니다. 입력 데이터는 연결 종료 시 폐기하며 외부 DB·임의 SQL 실행은 지원하지 않습니다."},
 "/messaging/kafka-acks":{"title":"Kafka ACK·리더 손실 모형","endpoint":"/api/labs/kafka-acks","initial":{"acks":"all","replicas":3,"inSyncReplicas":3,"minInSyncReplicas":2,"replicasWithRecord":2,"leaderFailed":false},"breakpoint":"learning/KafkaAckLabController.java → run()","note":"복제·ISR·minISR는 1~5, 기록 보유는 0~ISR. 고정 ISR에서 쓰기 판정 후 리더 손실을 적용합니다. 실제 Kafka·선출·타임아웃·ELR·소비자 실행은 없습니다."},
 "/java/enums":{"title":"실제 Java enum 변환과 집합","endpoint":"/api/labs/enums","initial":{"day":"SATURDAY","selectedDays":["FRIDAY","MONDAY","FRIDAY"]},"breakpoint":"learning/EnumLabController.java → run()·parse()·Day.weekend()","note":"요일 이름은 MONDAY~SUNDAY 대문자. 선택 목록 1~20개. valueOf·switch·EnumSet·EnumMap을 실제 실행합니다. 소문자·없는 이름은 400."},
 "/frontend/javascript-basics":{"title":"Java 숫자 배열 API","endpoint":"/api/labs/array-pipeline","initial":{"values":[10,2,1]},"breakpoint":"learning/ArrayPipelineLabController.java → run()","note":"정수 1~30개, 각 -10000~10000. 서버는 Java Stream 숫자 정렬·변환을 실행합니다. 아래 브라우저 실습에서 JS 기본 sort와 비교합니다."},

@@ -58,6 +58,12 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
 
 ## 화면 목록
 
+SQL 신규 14개 화면의 경로·입력·실행 범위는 [SQL 학습 가이드](../docs/sql-learning.md)에 있습니다. 공통 본문은 `sql-topic-content.tsx`, 전용 실행기는 `sql-topic-lab.tsx`, 콘텐츠는 `sql-topics.json`입니다.
+
+- SQL → iBATIS와 MyBatis 차이 (`/sql/ibatis-mybatis`): 버전 범위·Mapper 예제·전환 시 검증과 JDBC 바인딩 실습.
+
+- SQL → GROUP BY와 PARTITION BY 차이 (`/sql/group-by-partition-by`): 공통 API 패널에서 사원 입력을 바꾸고 실제 H2 집계·윈도 함수 결과를 비교합니다.
+
 ### 알고리즘·자료구조
 
 - `/`: 정렬 알고리즘

@@ -1,5 +1,11 @@
 # 데이터 저장과 변경 기준
 
+SQL 상세 API `/api/labs/sql/{topic}`도 요청별 H2 연결을 사용합니다. 고정 부서·사원 표와 DML 전용 edits 표를 폐기하며 활성 프로필 DB를 수정하지 않습니다. [실행 범위](sql-learning.md)를 참고하세요.
+
+## SQL 비교 실습의 별도 저장소
+
+`/api/labs/sql-group-window`는 활성 프로필의 DataSource와 별개로 요청마다 이름 없는 H2 메모리 연결을 열어 employees 표를 생성합니다. 입력은 PreparedStatement로 바인딩하고 서버의 고정 집계·윈도 SQL만 실행합니다. 연결 종료 시 표와 데이터가 폐기되며 공유 DB 스키마·데이터를 변경하지 않습니다.
+
 ## 환경별 저장소
 
 | 프로필 | 저장소 | 스키마 정책 |

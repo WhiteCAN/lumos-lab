@@ -4,6 +4,33 @@ import { runEventLoop, runPromisePair } from '../src/lib/browser-debug-labs.ts';
 import { debugLabs } from '../src/lib/debug-lab-catalog.ts';
 import { studyPages } from '../src/lib/study-pages.ts';
 import { readFileSync } from 'node:fs';
+import { sqlTopics } from '../src/lib/sql-topics.ts';
+
+test('SQL 14개 주제는 메뉴·전용 실행기·서버 분기와 빠짐없이 연결된다', () => {
+  assert.equal(sqlTopics.length, 14);
+  assert.equal(new Set(sqlTopics.map(topic => topic.slug)).size, 14);
+  const service = readFileSync(new URL('../../backend/src/main/java/com/lumos/lab/learning/sql/SqlTopicService.java', import.meta.url), 'utf8');
+  const runner = readFileSync(new URL('../src/components/sql-topic-lab.tsx', import.meta.url), 'utf8');
+  assert.ok(runner.includes('await fetch(') && runner.includes('lab.endpoint'));
+  for (const topic of sqlTopics) {
+    const href = `/sql/${topic.slug}`;
+    assert.equal(studyPages.find(page => page.href === href)?.category, 'SQL');
+    assert.equal(debugLabs[href].interactive, 'sql');
+    assert.equal(debugLabs[href].endpoint, `/api/labs/sql/${topic.slug}`);
+    assert.ok(service.includes(`case "${topic.slug}"`), topic.slug);
+    assert.ok(topic.experiments.length >= 2 && topic.caveats.length >= 2 && topic.expected, topic.slug);
+    assert.ok(studyPages.some(page => page.href === topic.related), topic.related);
+  }
+});
+
+test('SQL 비교 페이지는 실제 SQL API와 연결되고 5개 사원 입력을 제공한다', () => {
+  const page = studyPages.find(page => page.href === '/sql/group-by-partition-by');
+  assert.equal(page.category, 'SQL');
+  const lab = debugLabs[page.href];
+  assert.equal(lab.endpoint, '/api/labs/sql-group-window');
+  assert.equal(lab.initial.employees.length, 5);
+  assert.equal(new Set(lab.initial.employees.map(row => row.department)).size, 2);
+});
 
 test('이벤트 루프 실습은 실제 콜백에서 기록한 순서를 반환한다', async () => {
   assert.deepEqual(await runEventLoop(), ['동기 A', '동기 B', 'Promise C', 'microtask D', 'microtask E', 'timer T']);

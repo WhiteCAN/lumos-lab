@@ -74,9 +74,11 @@ npm run dev
 
 ## 현재 사이드바 순서
 
-알고리즘·자료구조 → Java·객체지향 → 디자인 패턴 → Spring·백엔드 → 데이터·메시징 → 네트워크·API → 프론트엔드 → 설계·테스트·배포 → AI·RAG
+알고리즘·자료구조 → Java·객체지향 → 디자인 패턴 → Spring·백엔드 → 데이터·메시징 → SQL → 네트워크·API → 프론트엔드 → 설계·테스트·배포 → AI·RAG
 
 페이지당 대표 분류는 하나입니다. 트랜잭션·샤딩은 데이터·메시징에, RAG는 AI·RAG에 등록합니다. 등록된 학습 페이지를 메뉴와 검색에 제공하며 `/dashboard`는 제외합니다. 상세 목록은 `study-pages.ts`를 기준으로 확인합니다.
+
+SQL 상세 14개는 `src/lib/sql-topics.json` → `src/app/sql/<topic>/page.tsx` → `components/sql-topic-content.tsx`를 사용합니다. `debug-lab-catalog.ts`의 `interactive: "sql"`은 `components/sql-topic-lab.tsx`에서 SQL·바인딩·결과 표를 렌더링합니다. 실행 계약과 경로 목록은 [SQL 학습 가이드](../docs/sql-learning.md)를 확인합니다.
 
 ## 이어서 볼 문서
 

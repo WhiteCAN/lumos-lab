@@ -1,5 +1,8 @@
 # 프로젝트 문서 지도
 
+SQL 상세 구현과 API 계약은 [SQL 학습 가이드](sql-learning.md)를 참고합니다.
+
+
 - [공통 정책과 Lab 연계 범위](policy-implementation-plan.md): Photo 정책과 Lab 책임 구분, 향후 실제 인증·탈퇴 연계 확인
 
 ## 어디부터 읽을까요?

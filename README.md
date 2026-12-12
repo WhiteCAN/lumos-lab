@@ -148,6 +148,12 @@ Browser
 
 ## 학습 콘텐츠
 
+SQL 상세 주제 14개(JOIN·WHERE/HAVING·NULL·EXISTS/IN·CTE·CASE·UNION·순위·윈도·페이징·EXPLAIN·날짜·DML·MyBatis)를 추가했습니다. 입력 변경과 실제 H2 결과 표를 제공하며, MyBatis 상세는 XML Mapper를 실행합니다. [전체 경로·실행 범위](docs/sql-learning.md)를 참고하세요.
+
+SQL 메뉴: `/sql/ibatis-mybatis` — iBATIS 2와 MyBatis 3의 호출·XML·동적 SQL 차이 및 전환 주의점. JDBC 바인딩 실습을 재사용하며 두 프레임워크 자체는 실행하지 않습니다.
+
+SQL 메뉴: `/sql/group-by-partition-by` — GROUP BY와 PARTITION BY의 행 수·합계·순위·누적 합계를 비교합니다. 수정 가능한 사원 입력으로 요청별 H2 메모리 DB에서 실제 SQL을 실행합니다.
+
 | 분야 | 학습 페이지 |
 | --- | --- |
 | 알고리즘·자료구조 | 정렬 알고리즘 (`/`) · 검색 알고리즘 (`/search`) · 코딩 인터뷰 알고리즘 패턴 (`/algorithm-patterns`) · 스택 (`/datastructures/stack`) · 큐 (`/datastructures/queue`) · 힙·우선순위 큐 (`/datastructures/heap`) · 그래프 탐색: BFS·DFS (`/datastructures/graph`) |

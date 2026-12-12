@@ -12,6 +12,7 @@ import { runEventLoop, runPromisePair } from "@/lib/browser-debug-labs";
 import { debugLabs, type Lab } from "@/lib/debug-lab-catalog";
 
 const WaitingRoomLab = dynamic(() => import("@/components/waiting-room-lab").then(module => module.WaitingRoomLab));
+const SqlTopicLab = dynamic(() => import("@/components/sql-topic-lab").then(module => module.SqlTopicLab));
 
 export function DebugLab({ lab }: { lab: Lab }) {
   const [input, setInput] = useState(JSON.stringify(lab.initial, null, 2));
@@ -76,6 +77,7 @@ export function DebugLab({ lab }: { lab: Lab }) {
 
 export function PageDebugLab({ href }: { href: string }) {
   const lab = debugLabs[href];
+  if (lab?.interactive === "sql") return <SqlTopicLab key={href} lab={lab} />;
   if (lab?.interactive === "waiting-room") return <WaitingRoomLab />;
   return lab ? <DebugLab key={href} lab={lab} /> : null;
 }

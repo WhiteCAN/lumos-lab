@@ -1,5 +1,13 @@
 # 작업 이어가기 가이드
 
+## SQL 비교 학습 페이지
+
+추가 요청으로 [SQL 상세 주제 14개](sql-learning.md)를 구현했습니다. 실제 H2 쿼리와 표 결과를 제공하며 `/sql/mybatis`는 MyBatis 3.5.19 XML Mapper를 실행합니다. 아래 iBATIS 비교 페이지의 JDBC 한계와 구분합니다.
+
+`/sql/ibatis-mybatis`는 Java iBATIS 2와 MyBatis 3의 비교입니다. XML·Java 조각은 설명용이며 기존 `/api/labs/sql-group-window`로 JDBC 바인딩만 실습합니다. 의존성을 추가하거나 두 프레임워크를 실제 실행하지 않습니다.
+
+`/sql/group-by-partition-by`를 SQL 분류에 등록했습니다. `SqlComparisonLabController`가 `/api/labs/sql-group-window`에서 요청별 H2 메모리 DB로 고정 SQL을 실행합니다. 공통 DebugLab의 입력·로딩·오류·응답·브레이크포인트 안내를 재사용합니다. 외부 DB와 임의 SQL 실행은 지원하지 않습니다.
+
 ## 2026-10-04 자료 반영
 
 6개 상세 페이지와 5개 Java API를 추가했습니다. [원문별 매핑과 실행 범위](instagram-learning-2026-10-04.md)를 기준으로 이어갑니다. 기존 Kafka 설정·FastAPI 구조·Agent 패턴에 상세 링크를 추가하고 React Hooks 중복은 재사용했습니다. 신규 API 구현은 learning 패키지의 KafkaAckLabController, EnumLabController, ArrayPipelineLabController, AgentLabController입니다. LabIntegerDeserializer는 이 신규 API에만 적용해 소수·문자열의 정수 자동 변환을 금지합니다. 후속 요청에 따라 콘텐츠 오류를 점검·수정하고 development 배포를 진행합니다. 검증 범위와 남은 제약은 [콘텐츠 점검 기록](content-audit-2026-10-04.md)을 확인합니다.

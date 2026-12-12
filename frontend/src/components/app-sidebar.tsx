@@ -26,7 +26,7 @@ import {
 import { studyCategories, studyPages } from "@/lib/study-pages"
 
 const categoryIcons = [ChartNoAxesColumnIncreasingIcon, Code2Icon, GalleryVerticalEndIcon, KeyRoundIcon,
-  DatabaseIcon, NetworkIcon, BracketsIcon, FolderTreeIcon, BrainCircuitIcon]
+  DatabaseIcon, DatabaseIcon, NetworkIcon, BracketsIcon, FolderTreeIcon, BrainCircuitIcon]
 const navMain = studyCategories.map((title, index) => {
   const Icon = categoryIcons[index]
   return { title, icon: <Icon />, items: studyPages.filter((page) => page.category === title)
