@@ -17,11 +17,20 @@ export const studyCategories = [
   "SQL",
   "네트워크·API",
   "프론트엔드",
+  "프로젝트 구조",
   "설계·테스트·배포",
   "AI·RAG"
 ] as const;
 
 export const studyPages: readonly StudyPage[] = [
+  {
+    href: "/genai-roadmap",
+    title: "GenAI 학습 순서 · 10단계 150개 개념",
+    category: "AI·RAG",
+    description: "Python과 백엔드부터 LLM, RAG, 에이전트, MCP, 평가와 모델 서빙까지 단계별로 학습합니다.",
+    keywords: ["생성형 AI", "로드맵", "LLM", "RAG", "MCP", "temperature", "datasciencebrain"],
+    aliases: ["GenAI 2027", "AI 학습 지도"],
+  },
 {"href": "/sql/joins", "title": "JOIN · INNER와 LEFT 차이", "category": "SQL", "description": "같은 두 표를 합쳐도 기준 행을 유지하는지, 조건을 어디에 두는지에 따라 결과가 달라집니다.", "keywords": ["SQL", "joins", "JOIN"], "aliases": []},
 {"href": "/sql/where-having", "title": "WHERE와 HAVING · 논리적 처리 순서", "category": "SQL", "description": "WHERE는 집계할 행을 먼저 고르고, HAVING은 집계가 끝난 그룹을 고릅니다.", "keywords": ["SQL", "where-having", "WHERE와", "HAVING"], "aliases": []},
 {"href": "/sql/null", "title": "NULL 처리 · 비교와 집계", "category": "SQL", "description": "NULL은 0이나 빈 문자열이 아니라 값이 없거나 알려지지 않았음을 나타냅니다.", "keywords": ["SQL", "null", "NULL", "처리"], "aliases": []},
@@ -749,7 +758,7 @@ export const studyPages: readonly StudyPage[] = [
 {
     "href": "/project-structure",
     "title": "프론트엔드·백엔드 프로젝트 구조",
-    "category": "설계·테스트·배포",
+    "category": "프로젝트 구조",
     "description": "프론트엔드와 백엔드의 일반적인 폴더 책임과 구성을 살펴봅니다.",
     "keywords": [
       "폴더 구조",
@@ -768,7 +777,7 @@ export const studyPages: readonly StudyPage[] = [
 {
     "href": "/fastapi-project-structure",
     "title": "FastAPI 프로젝트 구조",
-    "category": "설계·테스트·배포",
+    "category": "프로젝트 구조",
     "description": "FastAPI의 라우터·서비스·모델·스키마 역할과 요청 흐름을 정리합니다.",
     "keywords": [
       "FastAPI",
@@ -903,7 +912,7 @@ export const studyPages: readonly StudyPage[] = [
 {
     "href": "/genai-project-structure",
     "title": "생성형 AI 프로젝트 구조",
-    "category": "AI·RAG",
+    "category": "프로젝트 구조",
     "description": "생성형 AI의 프롬프트·검색·후처리·평가 책임을 나눕니다.",
     "keywords": [
       "generative AI",
@@ -967,9 +976,18 @@ export const studyPages: readonly StudyPage[] = [
     ]
   },
 {
+    "href": "/genai-repository",
+    "title": "GenAI 프로젝트 구조 · 설정과 색인 관리",
+    "category": "프로젝트 구조",
+    "description": "모델 교체와 문서 갱신을 예로 설정, 소스, 데이터, 스크립트의 역할을 구분합니다.",
+    "keywords": ["GenAI", "생성형 AI", "Python", "LLMOps", "임베딩", "폴더 구조", "shiva.bytes"],
+    "aliases": ["GenAI 저장소 구조"],
+    "simulated": true
+  },
+{
     "href": "/rag/project-structure",
     "title": "RAG 프로젝트 구조",
-    "category": "AI·RAG",
+    "category": "프로젝트 구조",
     "description": "RAG의 문서 색인과 질문 처리에 필요한 모듈 책임을 살펴봅니다.",
     "keywords": [
       "RAG",

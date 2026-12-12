@@ -128,11 +128,17 @@ SQL 신규 14개 화면의 경로·입력·실행 범위는 [SQL 학습 가이�
 - `/frontend/react`: React 기초
 - `/frontend/nextjs`: Next.js 기초
 
+### 프로젝트 구조
+
+- `/project-structure`: 프론트엔드·백엔드 프로젝트 구조
+- `/fastapi-project-structure`: FastAPI 프로젝트 구조
+- `/genai-project-structure`: 생성형 AI 프로젝트 구조
+- `/genai-repository`: GenAI 프로젝트 구조 · 설정과 색인 관리
+- `/rag/project-structure`: RAG 프로젝트 구조
+
 ### 설계·테스트·배포
 
 - `/architecture`: 헥사고날·클린 아키텍처·DDD
-- `/project-structure`: 프론트엔드·백엔드 프로젝트 구조
-- `/fastapi-project-structure`: FastAPI 프로젝트 구조
 - `/dto-entity-vo`: DTO·Entity·VO 비교
 - `/circuit-breaker`: 서킷 브레이커와 장애 전파 방지
 - `/testing-basics`: 테스트 기초: 단위·통합 테스트
@@ -141,20 +147,20 @@ SQL 신규 14개 화면의 경로·입력·실행 범위는 [SQL 학습 가이�
 
 ### AI·RAG
 
+- `/genai-roadmap`에서 10단계 150개 개념과 온도별 토큰 확률 실습을 제공합니다.
+
 - `/ai-concepts`: AI 핵심 개념 2026
 - `/llm-app-structure`: LLM 애플리케이션 구조
-- `/genai-project-structure`: 생성형 AI 프로젝트 구조
 - `/ai-agent-patterns`: AI 에이전트 설계 패턴
 - `/rag/concepts`: RAG·CAG·MAG·GAG 비교
 - `/rag/architecture-comparison`: RAG 구조 비교: Classic·Graph·Agentic
-- `/rag/project-structure`: RAG 프로젝트 구조
 - `/rag/documents`: RAG 문서 등록 (모의 실습)
 - `/rag/vector-search`: RAG 벡터 검색 (모의 실습)
 - `/rag/ask`: RAG 질문·답변 (모의 실습)
 
 ## 사이드바 메뉴 순서
 
-알고리즘·자료구조 → Java·객체지향 → 디자인 패턴 → Spring·백엔드 → 데이터·메시징 → 네트워크·API → 프론트엔드 → 설계·테스트·배포 → AI·RAG
+알고리즘·자료구조 → Java·객체지향 → 디자인 패턴 → Spring·백엔드 → 데이터·메시징 → SQL → 네트워크·API → 프론트엔드 → 프로젝트 구조 → 설계·테스트·배포 → AI·RAG
 
 ## 폴더 구조
 

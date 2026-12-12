@@ -32,6 +32,15 @@ test('SQL 비교 페이지는 실제 SQL API와 연결되고 5개 사원 입력�
   assert.equal(new Set(lab.initial.employees.map(row => row.department)).size, 2);
 });
 
+test('GenAI 폴더 구조와 학습 지도에 각 주제의 실행 API가 연결된다', () => {
+  const repository = debugLabs['/genai-repository'];
+  const roadmap = debugLabs['/genai-roadmap'];
+  assert.equal(repository.endpoint, '/api/rag/ask');
+  assert.ok(repository.initial.question.trim() && repository.initial.topK >= 1 && repository.initial.topK <= 8);
+  assert.equal(roadmap.endpoint, '/api/labs/token-probabilities');
+  assert.ok(roadmap.initial.logits.length > 1 && roadmap.initial.temperature > 0);
+});
+
 test('이벤트 루프 실습은 실제 콜백에서 기록한 순서를 반환한다', async () => {
   assert.deepEqual(await runEventLoop(), ['동기 A', '동기 B', 'Promise C', 'microtask D', 'microtask E', 'timer T']);
 });

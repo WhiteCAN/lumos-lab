@@ -7,6 +7,13 @@ export type Lab = {
 };
 
 export const debugLabs: Record<string, Lab> = {
+  "/genai-roadmap": {
+    title: "모델의 다음 토큰 후보 확률 비교",
+    endpoint: "/api/labs/token-probabilities",
+    initial: { logits: [2, 1, 0], temperature: 1 },
+    breakpoint: "learning/TokenProbabilityLabController.java → run()의 weights와 probabilities 계산",
+    note: "후보 점수는 -20~20 사이의 숫자 1~10개, 온도는 0.1~2입니다. Java에서 softmax 확률을 계산하며 모델 호출·토큰 추출·학습은 실행하지 않습니다.",
+  },
 ...Object.fromEntries(sqlTopics.map(topic => [`/sql/${topic.slug}`, {
   title: `${topic.title} · 실제 SQL 실습`, endpoint: `/api/labs/sql/${topic.slug}`,
   initial: topic.initial, interactive: "sql" as const,
@@ -75,6 +82,13 @@ export const debugLabs: Record<string, Lab> = {
 "/ai-concepts": {"title": "검색·답변 조립 API 추적", "endpoint": "/api/rag/ask", "initial": {"question": "RAG 흐름", "topK": 3}, "breakpoint": "concept/rag/RagService.java → ask()·search()", "note": "기존 RAG API의 검색→근거 선택→답변 조립을 디버깅합니다. 키워드 기반 모의 RAG이며 실제 LLM 호출·에이전트 도구 실행·모델 학습은 하지 않습니다."},
 "/ai-agent-patterns": {"title": "검색·답변 조립 API 추적", "endpoint": "/api/rag/ask", "initial": {"question": "RAG 흐름", "topK": 3}, "breakpoint": "concept/rag/RagService.java → ask()·search()", "note": "기존 RAG API의 검색→근거 선택→답변 조립을 디버깅합니다. 키워드 기반 모의 RAG이며 실제 LLM 호출·에이전트 도구 실행·모델 학습은 하지 않습니다."},
 "/llm-app-structure": {"title": "검색·답변 조립 API 추적", "endpoint": "/api/rag/ask", "initial": {"question": "RAG 흐름", "topK": 3}, "breakpoint": "concept/rag/RagService.java → ask()·search()", "note": "기존 RAG API의 검색→근거 선택→답변 조립을 디버깅합니다. 키워드 기반 모의 RAG이며 실제 LLM 호출·에이전트 도구 실행·모델 학습은 하지 않습니다."},
+"/genai-repository": {
+  title: "질문 한 건이 검색에서 답변까지 가는 과정",
+  endpoint: "/api/rag/ask",
+  initial: { question: "벡터 검색 embedding", topK: 2 },
+  breakpoint: "concept/rag/RagController.java → ask(), concept/rag/RagService.java → ask()·search()·createAnswer()",
+  note: "question에는 공백이 아닌 질문을, topK에는 1~8을 입력하세요. 생략하면 3입니다. Java 메모리에서 키워드로 검색하고 모의 답변을 조립합니다. Python 파일, 임베딩 생성, 벡터 DB, 외부 모델은 실행하지 않습니다.",
+},
 "/genai-project-structure": {"title": "검색·답변 조립 API 추적", "endpoint": "/api/rag/ask", "initial": {"question": "RAG 흐름", "topK": 3}, "breakpoint": "concept/rag/RagService.java → ask()·search()", "note": "기존 RAG API의 검색→근거 선택→답변 조립을 디버깅합니다. 키워드 기반 모의 RAG이며 실제 LLM 호출·에이전트 도구 실행·모델 학습은 하지 않습니다."},
 "/rag/concepts": {"title": "검색 점수·topK API 추적", "endpoint": "/api/rag/vector-search", "initial": {"query": "RAG 검색", "topK": 3}, "breakpoint": "concept/rag/RagService.java → search()", "note": "기존 키워드 기반 모의 검색 API를 재사용합니다. 쿼리·topK를 바꾸고 결과 정렬을 확인합니다. 임베딩 모델·벡터 DB·GraphRAG는 연결하지 않습니다."},
 "/rag/project-structure": {"title": "검색 점수·topK API 추적", "endpoint": "/api/rag/vector-search", "initial": {"query": "RAG 검색", "topK": 3}, "breakpoint": "concept/rag/RagService.java → search()", "note": "기존 키워드 기반 모의 검색 API를 재사용합니다. 쿼리·topK를 바꾸고 결과 정렬을 확인합니다. 임베딩 모델·벡터 DB·GraphRAG는 연결하지 않습니다."},

@@ -65,7 +65,7 @@ Get-NetTCPConnection -LocalPort 3000,8080,9090 -ErrorAction SilentlyContinue |
 
 ## 사이드바 메뉴와 검색
 
-알고리즘·자료구조 → Java·객체지향 → Spring·백엔드 → 데이터·메시징 → 네트워크·API → 프론트엔드 → 설계·테스트·배포 → AI·RAG
+알고리즘·자료구조 → Java·객체지향 → 디자인 패턴 → Spring·백엔드 → 데이터·메시징 → SQL → 네트워크·API → 프론트엔드 → 프로젝트 구조 → 설계·테스트·배포 → AI·RAG
 
 사이드바 상단 **페이지 검색** 또는 **Ctrl/Cmd+K**로 제목·이전 제목·설명·키워드를 검색합니다. 방향키로 선택하고 Enter로 이동하며 Esc로 닫습니다. 본문 전체·초성·오타 보정 검색은 제공하지 않습니다. `/search`는 검색 알고리즘 학습 페이지입니다.
 
@@ -97,7 +97,7 @@ Get-NetTCPConnection -LocalPort 3000,8080,9090 -ErrorAction SilentlyContinue |
 - `/backend/sharding-replica`: DB 샤딩·레플리카 — 샤딩·레플리카 개념 비교, 데이터 배치, 읽기·쓰기 흐름과 운영 주의점 (데이터·메시징 메뉴, API 호출 없는 정적 가이드)
 - `/backend/caching-strategies`: 캐시 전략: Cache-Aside·Write-Through — Instagram `DdYIumfpPYp`의 캐시 전략을 한국어로 정리하고 부분 실패·TTL·쓰기 정책을 보완한 정적 페이지 (데이터·메시징 메뉴)
 - 공통 흐름은 CSS 기반 순차 재생과 경로 선택을 지원합니다. `FlowSection`·브랜드 아이콘 사용법과 검증은 [흐름 애니메이션 가이드](flow-animation.md)를 참고합니다. 본문 설명은 서버 컴포넌트로 유지하고 재생 영역만 클라이언트 컴포넌트입니다.
-- `/genai-project-structure`: 생성형 AI 프로젝트 구조 — Instagram `DcQvJsnJXYB`의 GenAI 프로젝트 책임 구분을 정리한 정적 페이지. 폴더 트리는 학습용 예시이며 현재 저장소 구조를 변경하지 않음 (AI·RAG 메뉴)
+- `/genai-project-structure`: 생성형 AI 프로젝트 구조 — Instagram `DcQvJsnJXYB`의 GenAI 프로젝트 책임 구분을 정리한 정적 페이지. 폴더 트리는 학습용 예시이며 현재 저장소 구조를 변경하지 않음 (프로젝트 구조 메뉴)
 - `/ai-agent-patterns`: AI 에이전트 설계 패턴 — Instagram `DdRObqoohGj`의 Single-shot·ReAct·Planner-executor·Reflexive·Verifier-gated 정리 (AI·RAG 메뉴)
 - `/backend/security-auth`: Spring Security 인증: JWT·OAuth — Security / JWT / OAuth 레퍼런스와 JWT mock 테스트
 - `/rag/concepts`: RAG·CAG·MAG·GAG 비교 — RAG / CAG / MAG / GAG 비교, RAG 아키텍처 8가지와 평가·선택 기준 레퍼런스
@@ -111,6 +111,8 @@ Get-NetTCPConnection -LocalPort 3000,8080,9090 -ErrorAction SilentlyContinue |
 - `/patterns/observer`: 옵저버 패턴 — Observer 패턴 실험실
 - `/patterns/decorator`: 데코레이터 패턴 — Decorator 패턴 실험실
 - `/patterns/command`: 커맨드 패턴 — Command 패턴 실험실
+- `/genai-roadmap`은 [datasciencebrain 릴스](https://www.instagram.com/reels/Dgod8qqP0VQ/)의 10단계 150개 개념과 관련 학습 페이지를 연결합니다. 대표 실습은 Java softmax 계산입니다.
+- `/genai-repository`는 [shiva.bytes 릴스](https://www.instagram.com/reels/DgxU_NqT2Eo/) 영상 도표와 캡션의 폴더별 책임 및 모델·색인 갱신 예시입니다. 기존 Java 모의 검색 API를 재사용합니다. 폴더 구성 중심의 기존 4개 페이지는 URL을 유지하고 프로젝트 구조로 분류했습니다.
 - `/project-structure`: 프론트엔드·백엔드 프로젝트 구조 — 일반 프로젝트 폴더 구조 레퍼런스
 - `/ai-concepts`: AI 핵심 개념 2026 — AI 핵심 개념 레퍼런스
 - `/api-vs-rest`: API·REST API 비교 — API / REST / GraphQL / gRPC / FastAPI 비교, 요청 예시, 쇼핑몰 선택 기준과 면접 함정 레퍼런스

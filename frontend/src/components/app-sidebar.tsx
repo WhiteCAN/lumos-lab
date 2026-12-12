@@ -20,13 +20,13 @@ import {
 } from "@/components/ui/sidebar"
 import {
   BrainCircuitIcon, BracketsIcon, ChartNoAxesColumnIncreasingIcon,
-  Code2Icon, DatabaseIcon, FolderTreeIcon, GalleryVerticalEndIcon,
+  Code2Icon, DatabaseIcon, FoldersIcon, FolderTreeIcon, GalleryVerticalEndIcon,
   KeyRoundIcon, NetworkIcon, RouteIcon, ScrollTextIcon, SearchIcon,
 } from "lucide-react"
 import { studyCategories, studyPages } from "@/lib/study-pages"
 
 const categoryIcons = [ChartNoAxesColumnIncreasingIcon, Code2Icon, GalleryVerticalEndIcon, KeyRoundIcon,
-  DatabaseIcon, DatabaseIcon, NetworkIcon, BracketsIcon, FolderTreeIcon, BrainCircuitIcon]
+  DatabaseIcon, DatabaseIcon, NetworkIcon, BracketsIcon, FoldersIcon, FolderTreeIcon, BrainCircuitIcon]
 const navMain = studyCategories.map((title, index) => {
   const Icon = categoryIcons[index]
   return { title, icon: <Icon />, items: studyPages.filter((page) => page.category === title)
