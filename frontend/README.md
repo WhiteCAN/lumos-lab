@@ -66,6 +66,10 @@ SQL 신규 14개 화면의 경로·입력·실행 범위는 [SQL 학습 가이�
 
 ### 알고리즘·자료구조
 
+- `/time-complexity` 시간 복잡도 판별 패턴 11가지 · 입력 크기와 반복 횟수 비교
+
+- `/datastructures/linked-list` 연결 리스트 패턴 10가지 · 노드 연결 방향 뒤집기
+
 - `/`: 정렬 알고리즘
 - `/search`: 검색 알고리즘
 - `/algorithm-patterns`: 코딩 인터뷰 알고리즘 패턴
@@ -130,6 +134,8 @@ SQL 신규 14개 화면의 경로·입력·실행 범위는 [SQL 학습 가이�
 
 ### 프로젝트 구조
 
+- `/ai-project-docs` AI 코딩을 위한 프로젝트 문서 15종 · 필수 문서와 보유 문서 대조
+
 - `/project-structure`: 프론트엔드·백엔드 프로젝트 구조
 - `/fastapi-project-structure`: FastAPI 프로젝트 구조
 - `/genai-project-structure`: 생성형 AI 프로젝트 구조
@@ -146,6 +152,8 @@ SQL 신규 14개 화면의 경로·입력·실행 범위는 [SQL 학습 가이�
 - `/ci-cd`: CI/CD: 빌드·검증·배포
 
 ### AI·RAG
+
+- `/rag/vector-techniques` 벡터 검색 기법 9가지 · 전수 검색과 군집 검색 비교
 
 - `/genai-roadmap`에서 10단계 150개 개념과 온도별 토큰 확률 실습을 제공합니다.
 

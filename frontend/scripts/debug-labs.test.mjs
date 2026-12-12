@@ -32,6 +32,19 @@ test('SQL 비교 페이지는 실제 SQL API와 연결되고 5개 사원 입력�
   assert.equal(new Set(lab.initial.employees.map(row => row.department)).size, 2);
 });
 
+test('패턴 학습 4개 페이지에 대표 실습과 서버 경로가 연결된다', () => {
+  const controller = readFileSync(new URL('../../backend/src/main/java/com/lumos/lab/learning/StudyPatternController.java', import.meta.url), 'utf8');
+  for (const [href, endpoint] of [
+    ['/datastructures/linked-list', 'reverse-list'],
+    ['/rag/vector-techniques', 'vector-probes'],
+    ['/time-complexity', 'loop-counts'],
+    ['/ai-project-docs', 'document-check'],
+  ]) {
+    assert.equal(debugLabs[href].endpoint, '/api/labs/' + endpoint);
+    assert.ok(controller.includes(`@PostMapping("${debugLabs[href].endpoint}")`));
+  }
+});
+
 test('GenAI 폴더 구조와 학습 지도에 각 주제의 실행 API가 연결된다', () => {
   const repository = debugLabs['/genai-repository'];
   const roadmap = debugLabs['/genai-roadmap'];

@@ -156,16 +156,16 @@ SQL 메뉴: `/sql/group-by-partition-by` — GROUP BY와 PARTITION BY의 행 수
 
 | 분야 | 학습 페이지 |
 | --- | --- |
-| 알고리즘·자료구조 | 정렬 알고리즘 (`/`) · 검색 알고리즘 (`/search`) · 코딩 인터뷰 알고리즘 패턴 (`/algorithm-patterns`) · 스택 (`/datastructures/stack`) · 큐 (`/datastructures/queue`) · 힙·우선순위 큐 (`/datastructures/heap`) · 그래프 탐색: BFS·DFS (`/datastructures/graph`) |
+| 알고리즘·자료구조 | 시간 복잡도 판별 패턴 11가지 (`/time-complexity`) · 연결 리스트 패턴 10가지 (`/datastructures/linked-list`) · 정렬 알고리즘 (`/`) · 검색 알고리즘 (`/search`) · 코딩 인터뷰 알고리즘 패턴 (`/algorithm-patterns`) · 스택 (`/datastructures/stack`) · 큐 (`/datastructures/queue`) · 힙·우선순위 큐 (`/datastructures/heap`) · 그래프 탐색: BFS·DFS (`/datastructures/graph`) |
 | Java·객체지향 | 객체지향 핵심 개념 (`/oop-concepts`) · Java 입출력·문자열 (`/java/io-string`) · Java 컬렉션 (`/java/collections`) · Java 객체 비교·예외 처리 (`/java/equality-exception`) · Java 동시성 (`/java/concurrency`) · Java 백엔드 면접 핵심 (`/java/backend-interview`) |
 | 디자인 패턴 | 개요 (`/patterns`)와 책의 1~23장 순서로 구성한 패턴별 학습·API 실습 |
 | Spring·백엔드 | Spring Bean·DI·IoC (`/spring-bean-di`) · 동기·비동기 처리 비교 (`/sync-async`) · Spring Security 인증: JWT·OAuth (`/backend/security-auth`) · Spring으로 이해하는 시스템 설계 (`/spring-system-design`) |
 | 데이터·메시징 | 트랜잭션: 커밋·롤백 (`/transactional`) · DB 인덱스·트랜잭션 격리 수준 (`/backend/db-index-transaction`) · 대량 데이터 삽입 (`/backend/bulk-insert`) · Redis 캐시·세션·분산 락 (`/backend/redis-cache`) · 캐시 전략: Cache-Aside·Write-Through (`/backend/caching-strategies`) · DB 샤딩·레플리카 (`/backend/sharding-replica`) · Kafka 메시징 기초 (`/messaging/kafka`) · Kafka 주요 설정 (`/messaging/kafka-config`) · 분산 트랜잭션: Saga·Outbox (`/messaging/saga-outbox`) |
 | 네트워크·API | TCP·UDP 비교 (`/tcp-vs-udp`) · API·REST API 비교 (`/api-vs-rest`) · REST API 설계 (`/rest-api-design`) · HTTP 상태 코드·예외 처리 (`/http-errors`) · gRPC 통신 흐름 (`/grpc`) |
 | 프론트엔드 | React·Next.js 입문 개요 (`/frontend-basics`) · JavaScript 비동기: Promise·async/await (`/frontend/javascript-async`) · React 기초 (`/frontend/react`) · Next.js 기초 (`/frontend/nextjs`) |
-| 프로젝트 구조 | 프론트엔드·백엔드 프로젝트 구조 (`/project-structure`) · FastAPI 프로젝트 구조 (`/fastapi-project-structure`) · 생성형 AI 프로젝트 구조 (`/genai-project-structure`) · GenAI 프로젝트 구조 · 설정과 색인 관리 (`/genai-repository`) · RAG 프로젝트 구조 (`/rag/project-structure`) |
+| 프로젝트 구조 | AI 코딩을 위한 프로젝트 문서 15종 (`/ai-project-docs`) · 프론트엔드·백엔드 프로젝트 구조 (`/project-structure`) · FastAPI 프로젝트 구조 (`/fastapi-project-structure`) · 생성형 AI 프로젝트 구조 (`/genai-project-structure`) · GenAI 프로젝트 구조 · 설정과 색인 관리 (`/genai-repository`) · RAG 프로젝트 구조 (`/rag/project-structure`) |
 | 설계·테스트·배포 | 헥사고날·클린 아키텍처·DDD (`/architecture`) · DTO·Entity·VO 비교 (`/dto-entity-vo`) · 서킷 브레이커와 장애 전파 방지 (`/circuit-breaker`) · 테스트 기초: 단위·통합 테스트 (`/testing-basics`) · 테스트 주도 개발: TDD (`/tdd`) · CI/CD: 빌드·검증·배포 (`/ci-cd`) |
-| AI·RAG | GenAI 학습 순서 10단계 (`/genai-roadmap`) · AI 핵심 개념 2026 (`/ai-concepts`) · LLM 애플리케이션 구조 (`/llm-app-structure`) · AI 에이전트 설계 패턴 (`/ai-agent-patterns`) · RAG·CAG·MAG·GAG 비교 (`/rag/concepts`) · RAG 구조 비교: Classic·Graph·Agentic (`/rag/architecture-comparison`) · RAG 문서 등록 (`/rag/documents`) · RAG 벡터 검색 (`/rag/vector-search`) · RAG 질문·답변 (`/rag/ask`) |
+| AI·RAG | 벡터 검색 기법 9가지 (`/rag/vector-techniques`) · GenAI 학습 순서 10단계 (`/genai-roadmap`) · AI 핵심 개념 2026 (`/ai-concepts`) · LLM 애플리케이션 구조 (`/llm-app-structure`) · AI 에이전트 설계 패턴 (`/ai-agent-patterns`) · RAG·CAG·MAG·GAG 비교 (`/rag/concepts`) · RAG 구조 비교: Classic·Graph·Agentic (`/rag/architecture-comparison`) · RAG 문서 등록 (`/rag/documents`) · RAG 벡터 검색 (`/rag/vector-search`) · RAG 질문·답변 (`/rag/ask`) |
 
 각 화면에는 개념 설명, 비교표, 요청 예시 또는 API 실행 UI가 포함되어 있습니다.
 

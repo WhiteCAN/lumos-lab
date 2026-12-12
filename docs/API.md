@@ -98,6 +98,10 @@ REST API는 Spring MVC Controller와 요청·응답 record가 계약 원본입�
 | `/api/labs/records` | name 1~30자, tags 필수 최대 10개·각 1~20자, append 1~20자, defensiveCopy | 값 동등성·변경 전후 목록. 실제 record 실행 | RecordLabController |
 | `/api/labs/consumer-groups` | partitions 1~10, groupIds 1~10개·각 1~30자 | assignments/groups/idleConsumers/scope. 그룹별 독립 순환 배정 | ConsumerGroupLabController |
 | `/api/labs/load-balance` | strategy round-robin 또는 least-connections, connections 1~10개·각 0~100, requests 1~30 | assignments/connectionsAfter/scope. 새 연결은 종료되지 않으며 동률은 낮은 인덱스 우선 | LoadBalanceLabController |
+| `/api/labs/reverse-list` | 정수 1~20개를 입력하세요. steps는 현재 값과 보관한 다음 값, 새로 연결한 값을 보여 줍니다. 단일 연결 리스트 전체 뒤집기만 실행합니다. | steps/reversed | StudyPatternController.reverse |
+| `/api/labs/vector-probes` | 정수 좌표 x는 0~100, 탐색할 군집 수 probes는 1 또는 2입니다. 고정된 1차원 데이터에서 절대 거리로 비교합니다. 임베딩 생성과 벡터 DB 호출은 생략합니다. | candidates/exact/approximate/hit | StudyPatternController.search |
+| `/api/labs/loop-counts` | 정수 n은 1~1,000,000입니다. 두 배 증가 횟수는 반복문으로 세고 다른 값은 식으로 계산합니다. 실행 시간 측정이나 재귀 호출은 하지 않습니다. | linear/square/triangle/doublings/linearTimesDoublings | StudyPatternController.counts |
+| `/api/labs/document-check` | required는 1~15개, present는 0~30개입니다. 각 이름은 공백만으로 구성할 수 없고 최대 64자입니다. 대소문자를 구분해 이름만 비교하며 파일과 저장소에는 접근하지 않습니다. | missing/complete | StudyPatternController.check |
 | `/api/labs/token-probabilities` | logits 1~10개·각 -20~20, temperature 0.1~2, 유한 숫자 | probabilities/scope. 안정화 softmax, 실제 LLM 추론 아님 | TokenProbabilityLabController |
 | `/api/labs/latency` | samplesMs 1~100개·각 0~60000, thresholdMs 0~60000 | count/meanMs/p50Ms/p95Ms/p99Ms/overThreshold/overThresholdRate/scope. nearest-rank, 임계값 엄격 초과, 비율 0~1 | LatencyLabController |
 

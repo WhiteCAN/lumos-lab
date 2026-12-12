@@ -111,6 +111,10 @@ Get-NetTCPConnection -LocalPort 3000,8080,9090 -ErrorAction SilentlyContinue |
 - `/patterns/observer`: 옵저버 패턴 — Observer 패턴 실험실
 - `/patterns/decorator`: 데코레이터 패턴 — Decorator 패턴 실험실
 - `/patterns/command`: 커맨드 패턴 — Command 패턴 실험실
+- `/datastructures/linked-list`에서 [연결 리스트 패턴 10가지](https://www.instagram.com/p/DgY7qd3vgWK/) 내용을 정리하고 노드 연결 방향 뒤집기 실습을 제공합니다.
+- `/rag/vector-techniques`에서 [벡터 검색 기법 9가지](https://www.instagram.com/reels/DgXzSfvz6et/) 내용을 정리하고 전수 검색과 군집 검색 비교 실습을 제공합니다.
+- `/time-complexity`에서 [시간 복잡도 판별 패턴 11가지](https://www.instagram.com/reels/Df-WyztR8nf/) 내용을 정리하고 입력 크기와 반복 횟수 비교 실습을 제공합니다.
+- `/ai-project-docs`에서 [AI 코딩을 위한 프로젝트 문서 15종](https://www.instagram.com/p/DgCrY2KNPag/) 내용을 정리하고 필수 문서와 보유 문서 대조 실습을 제공합니다.
 - `/genai-roadmap`은 [datasciencebrain 릴스](https://www.instagram.com/reels/Dgod8qqP0VQ/)의 10단계 150개 개념과 관련 학습 페이지를 연결합니다. 대표 실습은 Java softmax 계산입니다.
 - `/genai-repository`는 [shiva.bytes 릴스](https://www.instagram.com/reels/DgxU_NqT2Eo/) 영상 도표와 캡션의 폴더별 책임 및 모델·색인 갱신 예시입니다. 기존 Java 모의 검색 API를 재사용합니다. 폴더 구성 중심의 기존 4개 페이지는 URL을 유지하고 프로젝트 구조로 분류했습니다.
 - `/project-structure`: 프론트엔드·백엔드 프로젝트 구조 — 일반 프로젝트 폴더 구조 레퍼런스

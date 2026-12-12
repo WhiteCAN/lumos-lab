@@ -7,6 +7,34 @@ export type Lab = {
 };
 
 export const debugLabs: Record<string, Lab> = {
+  "/datastructures/linked-list": {
+    title: "노드 연결 방향 뒤집기",
+    endpoint: "/api/labs/reverse-list",
+    initial: {"values":[10,20,30]},
+    breakpoint: "learning/StudyPatternController.java → reverse()",
+    note: "정수 1~20개를 입력하세요. steps는 현재 값과 보관한 다음 값, 새로 연결한 값을 보여 줍니다. 단일 연결 리스트 전체 뒤집기만 실행합니다.",
+  },
+  "/rag/vector-techniques": {
+    title: "전수 검색과 군집 검색 비교",
+    endpoint: "/api/labs/vector-probes",
+    initial: {"x":49,"probes":1},
+    breakpoint: "learning/StudyPatternController.java → search()",
+    note: "정수 좌표 x는 0~100, 탐색할 군집 수 probes는 1 또는 2입니다. 고정된 1차원 데이터에서 절대 거리로 비교합니다. 임베딩 생성과 벡터 DB 호출은 생략합니다.",
+  },
+  "/time-complexity": {
+    title: "입력 크기와 반복 횟수 비교",
+    endpoint: "/api/labs/loop-counts",
+    initial: {"n":8},
+    breakpoint: "learning/StudyPatternController.java → counts()",
+    note: "정수 n은 1~1,000,000입니다. 두 배 증가 횟수는 반복문으로 세고 다른 값은 식으로 계산합니다. 실행 시간 측정이나 재귀 호출은 하지 않습니다.",
+  },
+  "/ai-project-docs": {
+    title: "필수 문서와 보유 문서 대조",
+    endpoint: "/api/labs/document-check",
+    initial: {"required":["AGENTS.md","ARCHITECTURE.md","CHECKLIST.md"],"present":["AGENTS.md","ARCHITECTURE.md"]},
+    breakpoint: "learning/StudyPatternController.java → check()",
+    note: "required는 1~15개, present는 0~30개입니다. 각 이름은 공백만으로 구성할 수 없고 최대 64자입니다. 대소문자를 구분해 이름만 비교하며 파일과 저장소에는 접근하지 않습니다.",
+  },
   "/genai-roadmap": {
     title: "모델의 다음 토큰 후보 확률 비교",
     endpoint: "/api/labs/token-probabilities",

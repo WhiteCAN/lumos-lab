@@ -24,6 +24,39 @@ export const studyCategories = [
 
 export const studyPages: readonly StudyPage[] = [
   {
+    href: "/datastructures/linked-list",
+    title: "연결 리스트 패턴 10가지",
+    category: "알고리즘·자료구조",
+    description: "노드를 삽입하거나 뒤집을 때 어떤 참조를 먼저 저장해야 하는지 살펴봅니다.",
+    keywords: ["Linked List", "Floyd", "LRU", "더미 노드", "투 포인터"],
+    aliases: [],
+  },
+  {
+    href: "/rag/vector-techniques",
+    title: "벡터 검색 기법 9가지",
+    category: "AI·RAG",
+    description: "후보 탐색, 벡터 압축, 결과 결합과 필터링이 정확도와 비용에 미치는 영향을 비교합니다.",
+    keywords: ["ANN", "HNSW", "IVF", "PQ", "BM25", "하이브리드", "RRF"],
+    aliases: [],
+    simulated: true,
+  },
+  {
+    href: "/time-complexity",
+    title: "시간 복잡도 판별 패턴 11가지",
+    category: "알고리즘·자료구조",
+    description: "반복문과 재귀식에서 입력 크기에 따라 연산 횟수가 늘어나는 규칙을 찾습니다.",
+    keywords: ["Big O", "빅오", "재귀", "반복문", "로그"],
+    aliases: [],
+  },
+  {
+    href: "/ai-project-docs",
+    title: "AI 코딩을 위한 프로젝트 문서 15종",
+    category: "프로젝트 구조",
+    description: "요구사항, 설계 결정, 검증 근거와 인수인계를 어디에 기록할지 주문 조회 기능으로 알아봅니다.",
+    keywords: ["바이브 코딩", "AGENTS.md", "CLAUDE.md", "체크리스트", "인수인계"],
+    aliases: [],
+  },
+  {
     href: "/genai-roadmap",
     title: "GenAI 학습 순서 · 10단계 150개 개념",
     category: "AI·RAG",
